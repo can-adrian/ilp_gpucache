@@ -36,7 +36,7 @@ class AbcCacheShapeUI(omui.MPxSurfaceShapeUI):
 
 def initializePlugin(mobject):
     shape, override = _fresh_import()
-    plugin = om.MFnPlugin(mobject, "abcCache prototype", "0.1", "Any")
+    plugin = om.MFnPlugin(mobject, "abcCache prototype", "0.2.0", "Any")
     plugin.registerShape(shape.TYPE_NAME, shape.TYPE_ID,
                          shape.AbcCacheShape.creator, shape.AbcCacheShape.initialize,
                          AbcCacheShapeUI.creator, shape.DRAW_CLASSIFICATION)

@@ -11,7 +11,9 @@ Written in Python API 2.0, laid out so each module maps onto a C++ class later.
 ## Layout
 
 ```
-ilp_gpucache.mod       Maya module file
+package.py             Rez package definition
+rez/build.py           Rez build script (copies plug-ins/ into the package)
+ilp_gpucache.mod       Maya module file (alternative to Rez)
 plug-ins/
   abcCachePlugin.py      plugin entry (registers shape + VP2 override)
   abc_cache/
@@ -24,7 +26,18 @@ plug-ins/
 tests/                   Maya-free tests (pytest)
 ```
 
-## Install
+## Install with Rez
+
+```bash
+rez-build --install                 # local packages, for testing
+rez-release                         # studio packages
+rez-env ilp_gpucache -- maya        # Maya with the plugin on MAYA_PLUG_IN_PATH and PYTHONPATH
+rez-test ilp_gpucache               # Maya-free unit tests
+```
+
+The package requires `maya-2026`. If your studio names its Maya package differently, change `requires` in `package.py`. Then follow steps 2 to 4 below.
+
+## Install without Rez
 
 1. Clone this repo and add its folder to `MAYA_MODULE_PATH` (the `ilp_gpucache.mod` file puts `plug-ins/` on both the plug-in path and `PYTHONPATH`). Or put `plug-ins/` on `MAYA_PLUG_IN_PATH` by hand.
 2. `cmds.loadPlugin("abcCachePlugin.py")`
